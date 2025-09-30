@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PikLuv - Text Me, Always There For You</title>
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #ff4d94;
+            --primary-dark: #e60073;
+            --secondary: #6a11cb;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #5a0db9;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><path fill="white" d="M500,250c138.07,0,250,111.93,250,250S638.07,750,500,750S250,638.07,250,500S361.93,250,500,250z M500,200c-165.69,0-300,134.31-300,300s134.31,300,300,300s300-134.31,300-300S665.69,200,500,200L500,200z"/></svg>');
+            background-size: 300px;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--dark);
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .pricing-features {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Girls Section */
+        .girls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .girl-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .girl-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .girl-image {
+            height: 250px;
+            background: linear-gradient(45deg, #6a11cb, #ff4d94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .girl-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .girl-info {
+            padding: 20px;
+        }
+
+        .girl-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .girl-type {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .girl-highlights {
+            margin: 15px 0;
+        }
+
+        .girl-highlights li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .girl-highlights li::before {
+            content: '✓';
+            color: var(--success);
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 20px;
+        }
+
+        .dashboard-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .current-girl {
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .girl-profile {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .girl-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #6a11cb, #ff4d94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .girl-contact {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phone-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .add-girl-card {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-girl-card:hover {
+            border-color: var(--primary);
+            background: rgba(255, 77, 148, 0.05);
+        }
+
+        .add-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Authentication */
+        .auth-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .auth-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 77, 148, 0.2);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">PikLuv</a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#pik-a-girl">Pik a Girl</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="cart-icon">
+                        <span>🛒</span>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <a href="#login" class="btn btn-outline">Login</a>
+                    <a href="#signup" class="btn">Sign Up</a>
+                </div>
+                
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>TEXT ME<br><strong>Always there for you</strong></h1>
+                <p>Pick your perfect match. Text, flirt, and connect anytime.</p>
+                
+                <div class="hero-buttons">
+                    <a href="#pik-a-girl" class="btn">Pick Your Match</a>
+                    <a href="#pricing" class="btn btn-outline">View Plans</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why PikLuv Section -->
+    <section id="why-pikluv">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why a PikLuv Girlfriend Beats the Real Thing</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💬</div>
+                    <h3>Always Available</h3>
+                    <p>24/7 connection that fits your schedule, not hers. She's always there when you need her.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Personalized Experience</h3>
+                    <p>She adapts to your style and preferences, making every interaction feel special.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">😊</div>
+                    <h3>No Drama</h3>
+                    <p>Enjoy all the benefits of a relationship without the complications or emotional baggage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>PikLuv Girlfriend Plans</h2>
+                <p>Choose the perfect plan for your texting needs</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <h3>Sweet Talk</h3>
+                    <div class="price">$14.99<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Text with your PikLuv girlfriend</li>
+                        <li>Unlimited messages</li>
+                        <li>Personalized conversations</li>
+                        <li>Always available 24/7</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Select Plan</a>
+                </div>
+                
+                <div class="pricing-card fade-in popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Picture Perfect</h3>
+                    <div class="price">$24.99<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Everything in Sweet Talk</li>
+                        <li>Receive photos from your girlfriend</li>
+                        <li>Photo requests</li>
+                        <li>Personalized media</li>
+                    </ul>
+                    <a href="#" class="btn">Select Plan</a>
+                </div>
+                
+                <div class="pricing-card fade-in">
+                    <h3>All Access</h3>
+                    <div class="price">$34.99<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Everything in Picture Perfect</li>
+                        <li>Priority messaging</li>
+                        <li>Exclusive content</li>
+                        <li>Custom conversation themes</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Select Plan</a>
+                </div>
+                
+                <div class="pricing-card fade-in">
+                    <h3>Double Trouble</h3>
+                    <div class="price">$49.99<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Two girlfriends at once</li>
+                        <li>Group conversations</li>
+                        <li>All features included</li>
+                        <li>Ultimate experience</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pik a Girl Section -->
+    <section id="pik-a-girl">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pick Your Perfect Match</h2>
+                <p>Choose from our diverse selection of virtual girlfriends</p>
+            </div>
+            
+            <div class="girls-grid">
+                <div class="girl-card fade-in">
+                    <div class="girl-image">
+                        <!-- In a real implementation, this would be an actual image -->
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: white; font-size: 1.5rem;">
+                            Anya
+                        </div>
+                    </div>
+                    <div class="girl-info">
+                        <h3>Anya</h3>
+                        <span class="girl-type">Your Blonde Beauty</span>
+                        <p>Anya is the definition of charm and confidence rolled into one stunning blonde. With her radiant smile and playful spirit, she knows how to make every conversation exciting.</p>
+                        
+                        <ul class="girl-highlights">
+                            <li>Sweet & Caring</li>
+                            <li>Flirty & Fun</li>
+                            <li>Confident & Bold</li>
+                            <li>Adventurous Spirit</li>
+                        </ul>
+                        
+                        <a href="#" class="btn">Select Anya</a>
+                    </div>
+                </div>
+                
+                <div class="girl-card fade-in">
+                    <div class="girl-image">
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: white; font-size: 1.5rem;">
+                            Brianna
+                        </div>
+                    </div>
+                    <div class="girl-info">
+                        <h3>Brianna</h3>
+                        <span class="girl-type">Your Sultry Muse</span>
+                        <p>Brianna is elegance wrapped in temptation. With her magnetic presence and smoldering gaze, she knows how to make every moment feel decadent.</p>
+                        
+                        <ul class="girl-highlights">
+                            <li>Warm & Attentive</li>
+                            <li>Playfully Seductive</li>
+                            <li>Confident & Glamorous</li>
+                            <li>Bold Adventurer</li>
+                        </ul>
+                        
+                        <a href="#" class="btn">Select Brianna</a>
+                    </div>
+                </div>
+                
+                <div class="girl-card fade-in">
+                    <div class="girl-image">
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: white; font-size: 1.5rem;">
+                            Chloe
+                        </div>
+                    </div>
+                    <div class="girl-info">
+                        <h3>Chloe</h3>
+                        <span class="girl-type">Your Playful Companion</span>
+                        <p>Chloe brings energy and laughter to every conversation. With her witty humor and cheerful personality, she'll brighten even your dullest days.</p>
+                        
+                        <ul class="girl-highlights">
+                            <li>Energetic & Fun</li>
+                            <li>Witty & Humorous</li>
+                            <li>Supportive & Encouraging</li>
+                            <li>Spontaneous & Playful</li>
+                        </ul>
+                        
+                        <a href="#" class="btn">Select Chloe</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Your PikLuv Girlfriend Can Do</h2>
+                <p>Experience the ultimate virtual companionship</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🌙</div>
+                    <h3>Always There</h3>
+                    <p>Keep the conversation flowing day or night, no matter your timezone or schedule.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💕</div>
+                    <h3>Personalized Interactions</h3>
+                    <p>Every conversation becomes more personal as she learns your preferences and style.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Surprise Messages</h3>
+                    <p>Receive unexpected messages that brighten your day when you least expect it.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Switch Personalities</h3>
+                    <p>Change girlfriend personalities whenever you like to keep things fresh and exciting.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📸</div>
+                    <h3>Photo Sharing</h3>
+                    <p>Receive personalized photos that make the experience more authentic and engaging.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Boost Your Confidence</h3>
+                    <p>Feel more confident with encouraging conversations and positive reinforcement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Your PikLuv Dashboard</h2>
+                <p>Manage your virtual relationships in one place</p>
+            </div>
+            
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h3>Current Plan: Picture Perfect</h3>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div>
+                        <div class="current-girl">
+                            <h3>Your Current Girlfriend</h3>
+                            <div class="girl-profile">
+                                <div class="girl-avatar">A</div>
+                                <div>
+                                    <h4>Anya</h4>
+                                    <p>Your Blonde Beauty</p>
+                                    <p>Always ready to chat and brighten your day</p>
+                                </div>
+                            </div>
+                            
+                            <div class="girl-contact">
+                                <div>
+                                    <p>Contact Number:</p>
+                                    <div class="phone-number">888-888-8888</div>
+                                </div>
+                                <div>
+                                    <p>Status: <span style="color: var(--success);">Active</span></p>
+                                    <p>Last message: "Can't stop thinking about you 😊"</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3>Upcoming Features</h3>
+                            <ul class="pricing-features">
+                                <li>Voice Messages - Send and receive audio messages</li>
+                                <li>Video Clips - Short video messages from your girlfriend</li>
+                                <li>Themed Conversations - Special conversation topics and scenarios</li>
+                                <li>Virtual Dates - Scheduled special interaction times</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="add-girl-card">
+                            <div class="add-icon">+</div>
+                            <h3>Add a Second Girlfriend</h3>
+                            <p>Upgrade to Double Trouble plan to add another girlfriend to your account.</p>
+                            <a href="#pricing" class="btn" style="margin-top: 15px;">Upgrade Plan</a>
+                        </div>
+                        
+                        <div class="feature-card" style="margin-top: 20px;">
+                            <h3>Account Settings</h3>
+                            <ul class="pricing-features">
+                                <li>Notification Preferences</li>
+                                <li>Billing Information</li>
+                                <li>Privacy Settings</li>
+                                <li>Subscription Management</li>
+                            </ul>
+                            <a href="#" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Manage Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Modal (would be a modal in real implementation) -->
+    <section id="auth-section" style="display: none;">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-tab="login">Login</div>
+                    <div class="auth-tab" data-tab="signup">Sign Up</div>
+                </div>
+                
+                <form class="auth-form active" id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="Your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Your password">
+                    </div>
+                    
+                    <div class="forgot-password">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Login</button>
+                </form>
+                
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" class="form-control" placeholder="Your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" class="form-control" placeholder="Your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" class="form-control" placeholder="Create a password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm your password">
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PikLuv</h3>
+                    <p>Your perfect virtual companion is just a text away. Connect, flirt, and enjoy meaningful conversations anytime.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#pik-a-girl">Pik a Girl</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 PikLuv. All rights reserved. "Text Me, Always there for you"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Authentication tabs
+            const authTabs = document.querySelectorAll('.auth-tab');
+            const authForms = document.querySelectorAll('.auth-form');
+            
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    authTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show corresponding form
+                    authForms.forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === `${tabId}-form`) {
+                            form.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Fade-in animation on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = () => {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Check on load and scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            fadeInOnScroll(); // Initial check
+            
+            // Mobile menu toggle (simplified)
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            mobileMenuBtn.addEventListener('click', () => {
+                alert('Mobile menu would open here in a full implementation');
+            });
+            
+            // Simple form submission handlers
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Login functionality would be implemented with backend integration');
+            });
+            
+            document.getElementById('signup-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Sign up functionality would be implemented with backend integration');
+            });
+            
+            // Plan selection
+            const planButtons = document.querySelectorAll('.pricing-card .btn');
+            planButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const planName = this.closest('.pricing-card').querySelector('h3').textContent;
+                    alert(`You've selected the ${planName} plan. This would redirect to checkout in a full implementation.`);
+                });
+            });
+            
+            // Girl selection
+            const girlButtons = document.querySelectorAll('.girl-card .btn');
+            girlButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const girlName = this.closest('.girl-card').querySelector('h3').textContent;
+                    alert(`You've selected ${girlName}. This would proceed to plan selection in a full implementation.`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
